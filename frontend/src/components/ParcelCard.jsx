@@ -12,7 +12,7 @@ function ParcelCard({ trackingId, destinationCity, weightKg, serviceType, status
       <h3>{trackingId}</h3>
       <span className="pill" style={{ background: COLORS[status] }}>{status}</span>
       {serviceType === 'express' && <span className="pill express">EXPRESS</span>}
-      {originHub && <p>Origin hub: {originHub.name}, {originHub.city} ({originHub.pincode})</p>}
+      {originHub && <p>Origin hub: {originHub.name}, {originHub.city}</p>}
       <p>Destination: {destinationCity}</p>
       <p>Weight: {weightKg} kg</p>
       <p>Service: {serviceType}</p>

@@ -37,8 +37,8 @@ placeholder, smaller than the code that lazy loading adds. The saving would appe
 |---|---|---|
 | 1 | 28 | 7 |
 | 2 | 33 | 8 |
-| 3 |  |  |
-| Average |  |  |
+| 3 | 42 | 7 |
+| Average | 34.3 | 7.3 |
 
 Cache hits are much faster because the data comes from memory instead of MongoDB Atlas.
 ## Validation Error Example
