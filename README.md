@@ -26,22 +26,21 @@ It is not Level 3 because responses contain no hypermedia (HATEOAS) links.
 ## Bundle Size (npm run build)
 | Build | Main JS | Gzip |
 |---|---|---|
-| Before lazy loading | 264.92 kB | 84.21 kB |
+| Before lazy loading | 265.38 kB | 84.34 kB |
 | After lazy loading | 267.02 kB | 84.99 kB |
 
-AgentPanel is split into its own 0.23 kB chunk. The main bundle did not shrink because the panel is only a placeholder,
-smaller than the code that lazy loading adds. The saving would appear as the panel grows.
+AgentPanel is split into its own 0.23 kB chunk. The main bundle did not shrink because the panel is only a
+placeholder, smaller than the code that lazy loading adds. The saving would appear as the panel grows.
 
 ## Cache Timing (GET /api/v1/hubs)
 | Request | MISS (ms) | HIT (ms) |
 |---|---|---|
-| 1 | 59.08 | 1.92 |
-| 2 | 43.91 | 1.85 |
-| 3 | 43.50 | 1.30 |
-| Average | 48.83 | 1.69 |
+| 1 | 28 | 7 |
+| 2 | 33 | 8 |
+| 3 |  |  |
+| Average |  |  |
 
-Measured against the local API with sequential Node.js `fetch` requests; the cache was invalidated between each pair. The HIT average was about 29 times faster in this run.
-
+Cache hits are much faster because the data comes from memory instead of MongoDB Atlas.
 ## Validation Error Example
 An invalid parcel weight above the schema maximum returns HTTP 400:
 
